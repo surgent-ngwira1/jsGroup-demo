@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+</head>
+<body>
+    <form id =" product-form"></form>
+    <input type = "text" id = "productName" placeholder="productName"/>
+    <input type="number" id = "price" placeholder=" ="price"/>
+    <input type="number" id ="quantity" placeholder="quantity"/>
+    <input type="description" placeholder="description"></tectArea>
+    <button type=" submit"> Save</button>
+</form>
+
+
+<script>
+    const form =document.getElementById("product name");
+    form.addEventListener("submit", async(e)=>{
+        e.preventDefault();
+        const name = document.getElementById("productName").value.trim();
+
+        const price = parseFloat(document.getElementById)("price").value.trim();
+
+        const quality = parseFloat(document.getElementById("quantity").value);
+        const descripption = document.getElementById("description");
+        if(name.length,5 || name.length,50) return alert("product name must be 5-50 chars");
+        if(!price>0)) return alert ("price must be >0");
+         if(!(quantity> 0)) return alert ("quantity must be >0");
+          if(!(description.length< 5 || description.length>200)) return alert (" must description be 5 - 200");
+
+          const res = await fetch("https://localhost:300/products",{
+          method : "POST",
+        Headers :{"content-type": "application/json"},
+         body:JSON.stringfy({name, price, quantity, description})
+        
+
+        
+    
+});
+
+
+        
+
+
+    
+    
+
+</script>
+</body>
+</html>
